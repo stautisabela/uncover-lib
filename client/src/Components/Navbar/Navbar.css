@@ -1,0 +1,114 @@
+.navbar {
+  display: flex;
+  height: 100px;
+  justify-content: space-between;
+  align-items: top;
+  background: url("../../Assets/books-bg.jpg") top/cover no-repeat;
+  padding: 0px 60px;
+  position: relative;
+}
+
+/* Search Bar */
+.navbar-search {
+  display: flex;
+  height: 20px;
+  align-items: center;
+  background: white;
+  border-radius: 20px;
+  padding: 5px 10px;
+  margin-top: 20px;
+}
+
+.navbar-search img.search-icon {
+  width: 16px;
+  height: 16px;
+  margin-right: 8px;
+}
+
+.navbar-search input {
+  border: none;
+  outline: none;
+  font-size: 14px;
+  background: transparent;
+}
+
+/* Logo */
+.navbar-logo img {
+  max-height: 100px;
+}
+
+/* Nav Links */
+.navbar-links {
+  display: flex;
+  gap: 30px;
+  font-family: "Abhaya Libre", serif;
+  font-size: larger;
+  margin-top: 15px;
+}
+
+.navbar-links a {
+  color: white;
+  text-decoration: none;
+  letter-spacing: 2px;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.navbar-links a:hover {
+  text-decoration: underline;
+}
+
+/* Hamburger Icon (Hidden on Desktop) */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  width: 25px;
+  height: 3px;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+/* Mobile Styles */
+@media (max-width: 900px) {
+  .navbar-search {
+    display: none;
+  }
+}
+
+@media (max-width: 500px) {
+  .navbar-links {
+    display: none;
+    flex-direction: column;
+    position: absolute;
+    top: 70px;
+    right: 20px;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 20px;
+    border-radius: 10px;
+  }
+
+  .navbar-links.open {
+    display: flex;
+  }
+
+  .hamburger {
+    margin-top: 15px;
+    display: flex;
+  }
+
+  .hamburger.active span:nth-child(1) {
+    transform: rotate(45deg) translate(5px, 5px);
+  }
+  .hamburger.active span:nth-child(2) {
+    opacity: 0;
+  }
+  .hamburger.active span:nth-child(3) {
+    transform: rotate(-45deg) translate(6px, -6px);
+  }
+}
